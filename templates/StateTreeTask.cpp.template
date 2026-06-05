@@ -1,0 +1,22 @@
+%MY_HEADER_INCLUDE_DIRECTIVE%
+%ADDITIONAL_INCLUDE_DIRECTIVES%
+
+EStateTreeRunStatus F$UNPREFIXED_CLASS_NAME$::EnterState(
+	FStateTreeExecutionContext&       Context,
+	const FStateTreeTransitionResult& Transition) const{
+        // Execute logic when entering the state
+        return EStateTreeRunStatus::Running;
+    }
+
+EStateTreeRunStatus F$UNPREFIXED_CLASS_NAME$::Tick(
+	FStateTreeExecutionContext& Context,
+	const float                 DeltaTime) const{
+        // Execute logic on each tick while in the state
+        return EStateTreeRunStatus::Running;
+    }
+
+void F$UNPREFIXED_CLASS_NAME$::ExitState(
+	FStateTreeExecutionContext&       Context,
+	const FStateTreeTransitionResult& Transition) const{
+        // Execute logic when exiting the state
+    }

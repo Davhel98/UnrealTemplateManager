@@ -1,0 +1,46 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "StateTreeTaskBase.h"
+#include "$UNPREFIXED_CLASS_NAME$.generated.h"
+
+/**
+ * Instance data holds per-instance state (no UPROPERTY replication needed for STTs).
+ */
+USTRUCT()
+struct $CLASS_MODULE_API_MACRO$F$UNPREFIXED_CLASS_NAME$InstanceData
+{
+    GENERATED_BODY()
+
+    // Add per-instance variables here
+};
+
+/**
+ * StateTree Task: ${NAME}
+ */
+USTRUCT(meta = (DisplayName = "$UNPREFIXED_CLASS_NAME$"))
+struct $CLASS_MODULE_API_MACRO$F$UNPREFIXED_CLASS_NAME$ : public FStateTreeTaskCommonBase
+{
+    GENERATED_BODY()
+
+    using FInstanceDataType = F$UNPREFIXED_CLASS_NAME$InstanceData;
+
+    //~ FStateTreeTaskBase interface
+    virtual const UStruct* GetInstanceDataType() const override { return FInstanceDataType::StaticStruct(); }
+
+    virtual EStateTreeRunStatus EnterState(FStateTreeExecutionContext& Context,
+                                           const FStateTreeTransitionResult& Transition) const override;
+
+    virtual EStateTreeRunStatus Tick(FStateTreeExecutionContext& Context,
+                                     const float DeltaTime) const override;
+
+    virtual void ExitState(FStateTreeExecutionContext& Context,
+                           const FStateTreeTransitionResult& Transition) const override;
+    //~ End FStateTreeTaskBase interface
+
+#if WITH_EDITORONLY_DATA
+    // Task properties visible in the StateTree editor
+    UPROPERTY(EditAnywhere, Category = "Parameters")
+    float SomeParameter = 0.f;
+#endif
+};
